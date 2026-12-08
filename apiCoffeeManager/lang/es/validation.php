@@ -1,0 +1,52 @@
+<?php
+
+return [
+    'accepted' => 'El campo :attribute debe ser aceptado.',
+    'after_or_equal' => 'El campo :attribute debe ser una fecha posterior o igual a :date.',
+    'array' => 'El campo :attribute debe ser una lista.',
+    'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+    'date' => 'El campo :attribute no es una fecha válida.',
+    'decimal' => 'El campo :attribute debe tener :decimal decimales.',
+    'digits_between' => 'El campo :attribute debe tener entre :min y :max dígitos.',
+    'distinct' => 'El campo :attribute tiene un valor duplicado.',
+    'email' => 'El campo :attribute debe ser un correo electrónico válido.',
+    'exists' => 'El :attribute seleccionado no existe.',
+    'gt' => [
+        'numeric' => 'El campo :attribute debe ser mayor que :value.',
+    ],
+    'image' => 'El campo :attribute debe ser una imagen.',
+    'in' => 'El valor seleccionado en :attribute no es válido.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => [
+        'array' => 'El campo :attribute no debe tener más de :max elementos.',
+        'file' => 'El archivo :attribute no debe pesar más de :max kilobytes.',
+        'numeric' => 'El campo :attribute no debe ser mayor que :max.',
+        'string' => 'El campo :attribute no debe tener más de :max caracteres.',
+    ],
+    'mimes' => 'El campo :attribute debe ser un archivo de tipo: :values.',
+    'min' => [
+        'array' => 'El campo :attribute debe tener al menos :min elementos.',
+        'file' => 'El archivo :attribute debe pesar al menos :min kilobytes.',
+        'numeric' => 'El campo :attribute debe ser al menos :min.',
+        'string' => 'El campo :attribute debe tener al menos :min caracteres.',
+    ],
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => 'El campo :attribute debe ser texto.',
+    'unique' => 'El valor del campo :attribute ya está registrado.',
+    'uploaded' => 'No se pudo subir el archivo :attribute.',
+
+    'attributes' => [
+        'nombre' => 'nombre',
+        'descripcion' => 'descripción',
+        'precio' => 'precio',
+        'existencias' => 'existencias',
+        'cantidad' => 'cantidad',
+        'estado' => 'estado',
+        'fecha' => 'fecha',
+        'tipo' => 'tipo',
+        'motivo' => 'motivo',
+        'observaciones' => 'observaciones',
+        'productos' => 'productos',
+    ],
+];

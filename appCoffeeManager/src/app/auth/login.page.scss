@@ -1,0 +1,41 @@
+.login { --background: var(--cm-hero); }
+
+.btn-tema {
+  position: absolute; top: calc(16px + var(--ion-safe-area-top, 0px)); right: 16px; z-index: 2;
+  width: 42px; height: 42px; border-radius: 12px; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .14); color: #f5ebdd; font-size: 1.2rem; display: grid; place-items: center;
+}
+
+.login-wrap {
+  min-height: 100%; display: grid; align-items: center; gap: 28px; padding: 48px 20px 32px;
+  max-width: 1000px; margin: 0 auto; grid-template-columns: 1fr;
+  @media (min-width: 900px) { grid-template-columns: 1.1fr 1fr; gap: 56px; }
+}
+
+.marca {
+  color: #f5ebdd; text-align: center;
+  img { width: 92px; height: 92px; border-radius: 24px; box-shadow: 0 14px 34px rgba(0, 0, 0, .35); }
+  h1 { font-size: 2.3rem; margin: 16px 0 8px; font-weight: 800; color: #fff; }
+  p { margin: 0 auto; max-width: 380px; color: rgba(245, 235, 221, .85); line-height: 1.5; }
+  ul { display: none; list-style: none; padding: 0; margin: 26px 0 0;
+    li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-weight: 500; }
+    ion-icon { font-size: 1.3rem; color: #d4a24c; background: rgba(255, 255, 255, .1); padding: 8px; border-radius: 10px; }
+  }
+  @media (min-width: 900px) { text-align: left; p { margin: 0; } ul { display: block; } }
+}
+
+.tarjeta-login {
+  background: var(--cm-card); border-radius: 24px; padding: 28px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
+  display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 440px; justify-self: center;
+  h2 { margin: 0; font-size: 1.6rem; }
+  .sub { margin: -6px 0 6px; color: var(--ion-color-medium); font-size: .9rem; }
+  ion-input ion-icon { color: var(--ion-color-secondary); margin-inline-end: 8px; }
+  ion-button { margin-top: 6px; height: 50px; font-size: 1rem; }
+}
+
+.error-login {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; font-size: .88rem;
+  background: rgba(var(--ion-color-danger-rgb), .1); color: var(--ion-color-danger);
+}
+
+.demo { text-align: center; font-size: .8rem; color: var(--ion-color-medium); margin: 4px 0 0; }

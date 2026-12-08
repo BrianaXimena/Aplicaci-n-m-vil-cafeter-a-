@@ -1,0 +1,72 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Entregas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="lista.recargar($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="contenedor">
+    <ion-segment class="segmento" [value]="vista()" (ionChange)="cambiarVista($event.detail.value)">
+      <ion-segment-button value="por_entregar"><ion-label>Por entregar</ion-label></ion-segment-button>
+      <ion-segment-button value="entregados"><ion-label>Entregados</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @if (lista.cargando()) {
+      <app-lista-skeleton [cantidad]="4"></app-lista-skeleton>
+    } @else if (lista.error()) {
+      <app-estado-vacio icono="alert-circle-outline" titulo="No se pudieron cargar las entregas" [mensaje]="lista.error()">
+        <ion-button fill="outline" (click)="lista.recargar()">Reintentar</ion-button>
+      </app-estado-vacio>
+    } @else {
+      <div class="grid">
+        @for (p of lista.items(); track p.id) {
+          <article class="entrega" [class.listo]="p.estado === 'listo'">
+            <a class="cuerpo" [routerLink]="['/pedidos', p.id]">
+              <div class="top">
+                <span class="folio">{{ p.folio }}</span>
+                <app-estado-badge [estado]="p.estado"></app-estado-badge>
+              </div>
+              <h3>{{ p.cliente?.nombre }}</h3>
+              <div class="meta">
+                <span><ion-icon name="cube-outline"></ion-icon>{{ p.productos_count }} producto(s)</span>
+                @if (p.estado === 'entregado') {
+                  <span><ion-icon name="checkmark-done-outline"></ion-icon>{{ p.entregado_at | date: 'd MMM, HH:mm' }}</span>
+                  @if (p.recibido_por) { <span><ion-icon name="person-outline"></ion-icon>{{ p.recibido_por }}</span> }
+                } @else {
+                  <span><ion-icon name="time-outline"></ion-icon>Confirmado {{ p.confirmado_at | tiempoRelativo }}</span>
+                }
+              </div>
+              <strong class="total">{{ p.total | moneda }}</strong>
+            </a>
+            @if (p.estado !== 'entregado') {
+              <div class="botones">
+                @if (p.acciones.marcar_listo) {
+                  <ion-button fill="clear" color="tertiary" size="small" (click)="marcarListo(p)"><ion-icon slot="start" name="notifications-outline"></ion-icon>Marcar listo</ion-button>
+                }
+                <ion-button fill="solid" color="success" size="small" [routerLink]="['/pedidos', p.id, 'entrega']"><ion-icon slot="start" name="bag-check-outline"></ion-icon>Entregar</ion-button>
+              </div>
+            }
+          </article>
+        } @empty {
+          <app-estado-vacio
+            [icono]="vista() === 'por_entregar' ? 'bag-check-outline' : 'checkmark-done-outline'"
+            [titulo]="vista() === 'por_entregar' ? 'No hay pedidos por entregar' : 'Aún no hay entregas registradas'"
+            [mensaje]="vista() === 'por_entregar' ? 'Los pedidos confirmados aparecerán aquí para su entrega.' : ''">
+          </app-estado-vacio>
+        }
+      </div>
+      @if (lista.total()) {
+        <div class="resumen-paginacion">Mostrando {{ lista.items().length }} de {{ lista.total() }}</div>
+      }
+    }
+
+    <ion-infinite-scroll [disabled]="!lista.hayMas()" (ionInfinite)="lista.siguiente($any($event))">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+</ion-content>

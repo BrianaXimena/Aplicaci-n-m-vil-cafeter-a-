@@ -1,0 +1,60 @@
+<ion-content [fullscreen]="true" class="login">
+  <button class="btn-tema" (click)="tema.alternar()" [attr.aria-label]="'Cambiar tema'">
+    <ion-icon [name]="tema.oscuro() ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+  </button>
+
+  <div class="login-wrap">
+    <section class="marca">
+      <img src="assets/logo.svg" alt="Logotipo de Coffee Manager" />
+      <h1>{{ nombre }}</h1>
+      <p>Administra pedidos, inventario y clientes de tu cafetería desde un solo lugar.</p>
+      <ul>
+        <li><ion-icon name="receipt-outline"></ion-icon> Pedidos y entregas en tiempo real</li>
+        <li><ion-icon name="layers-outline"></ion-icon> Control de inventario automático</li>
+        <li><ion-icon name="megaphone-outline"></ion-icon> Avisos y promociones</li>
+      </ul>
+    </section>
+
+    <form class="tarjeta-login" [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+      <h2>Iniciar sesión</h2>
+      <p class="sub">Bienvenido de nuevo, ingresa tus credenciales.</p>
+
+      <ion-input
+        class="campo"
+        formControlName="email"
+        type="email"
+        label="Correo electrónico"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="email"
+        [errorText]="errorDe(form.controls.email, 'El correo')"
+      >
+        <ion-icon slot="start" name="mail-outline"></ion-icon>
+      </ion-input>
+
+      <ion-input
+        class="campo"
+        formControlName="password"
+        type="password"
+        label="Contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="current-password"
+        [errorText]="errorDe(form.controls.password, 'La contraseña')"
+      >
+        <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+
+      @if (mensajeError()) {
+        <div class="error-login"><ion-icon name="alert-circle-outline"></ion-icon>{{ mensajeError() }}</div>
+      }
+
+      <ion-button type="submit" expand="block" color="primary" [disabled]="enviando()">
+        @if (enviando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Entrar }
+      </ion-button>
+
+      <p class="demo">Usuario de prueba: <strong>admin&#64;coffeemanager.com</strong> / <strong>password</strong></p>
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,133 @@
+/* Ionic core */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+/* Modo oscuro controlado por clase (.ion-palette-dark), ver ThemeService */
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+/* =====================================================================
+   Estilos globales de Coffee Manager
+   ===================================================================== */
+
+h1, h2, h3, .titulo-serif { font-family: var(--cm-fuente-titulos); letter-spacing: -0.01em; }
+
+ion-toolbar { --border-width: 0 !important; }
+ion-header.header-md, ion-header { box-shadow: none; }
+ion-header ion-toolbar:first-of-type { --padding-top: 6px; --padding-bottom: 6px; }
+ion-title { font-family: var(--cm-fuente-titulos); font-weight: 700; font-size: 1.2rem; }
+
+/* Contenedor centrado para pantallas grandes */
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 8px 16px 96px; }
+.contenedor-form { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; }
+
+/* Barra de búsqueda */
+ion-searchbar.buscador {
+  --background: var(--cm-card);
+  --border-radius: 14px;
+  --box-shadow: var(--cm-sombra);
+  --icon-color: var(--ion-color-secondary);
+  padding: 4px 0 8px;
+}
+
+/* Chips de filtro con desplazamiento horizontal */
+.chips-scroll {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  ion-chip {
+    flex-shrink: 0; margin: 0; --background: var(--cm-card); --color: var(--ion-text-color);
+    border: 1px solid var(--cm-borde); font-weight: 500; height: 34px;
+    ion-icon { color: var(--ion-color-secondary); margin-inline-end: 4px; }
+    &.activo { --background: var(--ion-color-primary); --color: var(--ion-color-primary-contrast); border-color: transparent; ion-icon { color: inherit; } }
+  }
+}
+
+ion-segment.segmento {
+  --background: var(--cm-crema-suave);
+  border-radius: 14px; padding: 3px; margin-bottom: 10px;
+  ion-segment-button {
+    --indicator-color: var(--cm-card); --color: var(--ion-color-medium); --color-checked: var(--ion-color-primary);
+    --border-radius: 11px; --indicator-box-shadow: var(--cm-sombra); min-height: 38px; text-transform: none; font-weight: 600; letter-spacing: 0; font-size: .82rem;
+  }
+}
+
+/* Listas tipo tarjeta */
+ion-list.lista-tarjetas { background: transparent; padding: 0; }
+ion-item.item-tarjeta, .item-tarjeta {
+  --background: var(--cm-card);
+  --border-radius: var(--cm-radio);
+  --padding-start: 12px; --inner-padding-end: 12px; --padding-top: 6px; --padding-bottom: 6px;
+  margin-bottom: 10px; border-radius: var(--cm-radio); box-shadow: var(--cm-sombra);
+  border: 1px solid var(--cm-borde);
+  ion-thumbnail { --size: 56px; --border-radius: 12px; }
+  ion-label h2, ion-label h3 { font-weight: 700; font-family: var(--ion-font-family); }
+  ion-label p { color: var(--ion-color-medium); }
+}
+ion-item-sliding { border-radius: var(--cm-radio); margin-bottom: 10px; ion-item.item-tarjeta { margin-bottom: 0; } }
+ion-item-options ion-item-option { font-weight: 600; }
+
+.avatar-iniciales {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .95rem;
+  background: linear-gradient(135deg, var(--ion-color-secondary), var(--ion-color-tertiary)); color: #fff; flex-shrink: 0;
+}
+
+/* Tarjetas */
+.tarjeta {
+  background: var(--cm-card); border-radius: var(--cm-radio); box-shadow: var(--cm-sombra);
+  border: 1px solid var(--cm-borde); padding: 16px; margin-bottom: 14px;
+}
+.tarjeta-titulo {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px;
+  h2, h3 { margin: 0; font-size: 1.08rem; }
+  ion-icon { color: var(--ion-color-secondary); }
+}
+
+.seccion-titulo {
+  display: flex; align-items: center; justify-content: space-between; margin: 22px 2px 10px;
+  h2 { margin: 0; font-size: 1.15rem; }
+  a, ion-button { font-size: .85rem; }
+}
+
+.resumen-paginacion { text-align: center; font-size: .8rem; color: var(--ion-color-medium); padding: 6px 0 4px; }
+
+.precio { font-weight: 700; color: var(--ion-color-secondary-shade); }
+:root.ion-palette-dark .precio { color: var(--ion-color-secondary); }
+
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8rem; color: var(--ion-color-medium); margin-top: 4px;
+  span { display: inline-flex; align-items: center; gap: 4px; }
+}
+
+/* Formularios */
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .form-grid.dos-columnas { grid-template-columns: 1fr 1fr; } .col-completa { grid-column: 1 / -1; } }
+ion-input.campo, ion-textarea.campo, ion-select.campo {
+  --background: var(--cm-card);
+  --border-radius: 12px;
+  --border-color: var(--cm-borde);
+  --highlight-color-focused: var(--ion-color-secondary);
+}
+.form-seccion { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ion-color-secondary-shade); margin: 6px 2px 0; }
+:root.ion-palette-dark .form-seccion { color: var(--ion-color-secondary); }
+.acciones-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; ion-button { flex: 1 1 200px; margin: 0; } }
+
+ion-button { --border-radius: 12px; text-transform: none; font-weight: 600; letter-spacing: 0; }
+ion-fab-button { --background: var(--ion-color-secondary); --background-activated: var(--ion-color-secondary-shade); --box-shadow: var(--cm-sombra-fuerte); }
+
+/* Alertas, toasts y carga */
+.alerta-detalles .alert-message { white-space: pre-line; text-align: left; }
+ion-alert .btn-peligro { color: var(--ion-color-danger) !important; font-weight: 700; }
+ion-alert .btn-aceptar { color: var(--ion-color-secondary-shade) !important; font-weight: 700; }
+ion-alert .btn-cancelar { color: var(--ion-color-medium) !important; }
+ion-alert { --background: var(--cm-card); }
+ion-toast.toast-cafe { --border-radius: 14px; --box-shadow: var(--cm-sombra-fuerte); font-weight: 500; }
+ion-loading.carga-cafe { --background: var(--cm-card); --spinner-color: var(--ion-color-secondary); }
+
+ion-modal { --border-radius: 20px; }
+ion-refresher ion-refresher-content { --color: var(--ion-color-secondary); }
+ion-infinite-scroll-content { --color: var(--ion-color-secondary); }

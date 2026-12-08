@@ -1,0 +1,65 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/clientes"></ion-back-button></ion-buttons>
+    <ion-title>Detalle del cliente</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="secondary" [routerLink]="['/clientes', id(), 'editar']" title="Editar"><ion-icon slot="icon-only" name="create-outline"></ion-icon></ion-button>
+      <ion-button color="danger" (click)="eliminar()" title="Eliminar"><ion-icon slot="icon-only" name="trash-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="contenedor">
+    @if (cliente(); as c) {
+      <section class="perfil tarjeta">
+        <div class="avatar-iniciales grande">{{ iniciales(c.nombre) }}</div>
+        <div class="perfil-datos">
+          <h1>{{ c.nombre }}</h1>
+          <span class="id">Cliente #{{ c.id }} · registrado el {{ c.fecha_registro | date: "d 'de' MMMM 'de' y" }}</span>
+          <div class="contacto">
+            <span><ion-icon name="call-outline"></ion-icon>{{ c.telefono }}</span>
+            <span><ion-icon name="mail-outline"></ion-icon>{{ c.email || 'Sin correo' }}</span>
+            <span><ion-icon name="location-outline"></ion-icon>{{ c.direccion || 'Sin dirección' }}</span>
+          </div>
+        </div>
+        <div class="perfil-stat">
+          <strong>{{ c.pedidos_count ?? 0 }}</strong>
+          <span>pedidos</span>
+        </div>
+      </section>
+
+      <div class="seccion-titulo">
+        <h2>Historial de pedidos</h2>
+        <ion-button size="small" color="secondary" routerLink="/pedidos/nuevo" [queryParams]="{ cliente: c.id }">
+          <ion-icon slot="start" name="add"></ion-icon>Nuevo pedido
+        </ion-button>
+      </div>
+
+      <div class="tarjeta lista-pedidos">
+        @if (lista.cargando()) {
+          <div class="ion-text-center ion-padding"><ion-spinner name="crescent" color="secondary"></ion-spinner></div>
+        }
+        @for (p of lista.items(); track p.id) {
+          <a class="fila" [routerLink]="['/pedidos', p.id]">
+            <div>
+              <strong>{{ p.folio }}</strong>
+              <span>{{ p.fecha | date: 'd MMM y, HH:mm' }} · {{ p.productos_count }} producto(s)</span>
+            </div>
+            <div class="fin">
+              <span class="precio">{{ p.total | moneda }}</span>
+              <app-estado-badge [estado]="p.estado"></app-estado-badge>
+            </div>
+          </a>
+        } @empty {
+          @if (!lista.cargando()) { <p class="vacio">Este cliente aún no tiene pedidos.</p> }
+        }
+      </div>
+      <ion-infinite-scroll [disabled]="!lista.hayMas()" (ionInfinite)="lista.siguiente($any($event))">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    } @else {
+      <div class="ion-text-center ion-padding"><ion-spinner name="crescent" color="secondary"></ion-spinner></div>
+    }
+  </div>
+</ion-content>

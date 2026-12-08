@@ -1,0 +1,167 @@
+// =====================================================================
+//  Coffee Manager — Paleta de cafetería
+//  Café oscuro · Beige · Crema · Blanco · Caramelo / Dorado
+// =====================================================================
+
+:root {
+  // Espresso (café oscuro)
+  --ion-color-primary: #4b2e2b;
+  --ion-color-primary-rgb: 75, 46, 43;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #422826;
+  --ion-color-primary-tint: #5d4340;
+
+  // Caramelo
+  --ion-color-secondary: #c8873a;
+  --ion-color-secondary-rgb: 200, 135, 58;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #b07733;
+  --ion-color-secondary-tint: #ce934e;
+
+  // Dorado
+  --ion-color-tertiary: #d4a24c;
+  --ion-color-tertiary-rgb: 212, 162, 76;
+  --ion-color-tertiary-contrast: #2b1a10;
+  --ion-color-tertiary-contrast-rgb: 43, 26, 16;
+  --ion-color-tertiary-shade: #a87b2e;
+  --ion-color-tertiary-shade-rgb: 168, 123, 46;
+  --ion-color-tertiary-tint: #d8ab5e;
+
+  --ion-color-success: #4e7d4a;
+  --ion-color-success-rgb: 78, 125, 74;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #456e41;
+  --ion-color-success-tint: #608a5c;
+
+  --ion-color-warning: #e0a526;
+  --ion-color-warning-rgb: 224, 165, 38;
+  --ion-color-warning-contrast: #2b1a10;
+  --ion-color-warning-contrast-rgb: 43, 26, 16;
+  --ion-color-warning-shade: #a8780f;
+  --ion-color-warning-tint: #e3ae3c;
+
+  --ion-color-danger: #b23a33;
+  --ion-color-danger-rgb: 178, 58, 51;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9d332d;
+  --ion-color-danger-tint: #ba4e47;
+
+  // Crema
+  --ion-color-light: #f5ebdd;
+  --ion-color-light-rgb: 245, 235, 221;
+  --ion-color-light-contrast: #2b1a10;
+  --ion-color-light-contrast-rgb: 43, 26, 16;
+  --ion-color-light-shade: #d8cfc2;
+  --ion-color-light-tint: #f6ede0;
+
+  --ion-color-medium: #8a7667;
+  --ion-color-medium-rgb: 138, 118, 103;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #79685b;
+  --ion-color-medium-tint: #968476;
+
+  --ion-color-dark: #2b1a10;
+  --ion-color-dark-rgb: 43, 26, 16;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #26170e;
+  --ion-color-dark-tint: #403128;
+
+  // Superficies
+  --ion-background-color: #fbf7f1;
+  --ion-background-color-rgb: 251, 247, 241;
+  --ion-text-color: #2b1a10;
+  --ion-text-color-rgb: 43, 26, 16;
+  --ion-toolbar-background: #fbf7f1;
+  --ion-toolbar-color: #2b1a10;
+  --ion-item-background: transparent;
+  --ion-card-background: #ffffff;
+  --ion-border-color: #eadfce;
+
+  --ion-font-family: 'DM Sans', 'Segoe UI', Roboto, system-ui, sans-serif;
+
+  // Variables propias
+  --cm-fuente-titulos: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --cm-card: #ffffff;
+  --cm-crema-suave: #f5ebdd;
+  --cm-beige: #e8d5bb;
+  --cm-borde: #eadfce;
+  --cm-sombra: 0 6px 20px rgba(75, 46, 43, 0.08);
+  --cm-sombra-fuerte: 0 12px 30px rgba(75, 46, 43, 0.16);
+  --cm-menu-fondo: linear-gradient(180deg, #3a2320 0%, #2b1a10 100%);
+  --cm-hero: linear-gradient(135deg, #4b2e2b 0%, #6f4a3a 55%, #c8873a 130%);
+  --cm-radio: 16px;
+}
+
+// --------------------------------------------------------- Modo oscuro
+:root.ion-palette-dark {
+  --ion-color-primary: #d9b38c;
+  --ion-color-primary-rgb: 217, 179, 140;
+  --ion-color-primary-contrast: #1a120d;
+  --ion-color-primary-contrast-rgb: 26, 18, 13;
+  --ion-color-primary-shade: #bf9e7b;
+  --ion-color-primary-tint: #ddbb98;
+
+  --ion-color-secondary: #d69a55;
+  --ion-color-secondary-rgb: 214, 154, 85;
+  --ion-color-secondary-contrast: #1a120d;
+  --ion-color-secondary-contrast-rgb: 26, 18, 13;
+  --ion-color-secondary-shade: #bc884b;
+  --ion-color-secondary-tint: #daa466;
+
+  --ion-color-tertiary: #e0b866;
+  --ion-color-tertiary-rgb: 224, 184, 102;
+  --ion-color-tertiary-shade-rgb: 224, 184, 102;
+
+  --ion-color-success: #7fb27a;
+  --ion-color-success-rgb: 127, 178, 122;
+  --ion-color-success-shade: #8fc08a;
+  --ion-color-warning-shade: #f0c060;
+  --ion-color-danger: #e0766f;
+  --ion-color-danger-rgb: 224, 118, 111;
+
+  --ion-color-light: #2e2119;
+  --ion-color-light-rgb: 46, 33, 25;
+  --ion-color-light-contrast: #f3e9dc;
+  --ion-color-light-contrast-rgb: 243, 233, 220;
+  --ion-color-light-shade: #281d16;
+  --ion-color-light-tint: #433730;
+
+  --ion-color-medium: #b4a293;
+  --ion-color-medium-rgb: 180, 162, 147;
+
+  --ion-color-dark: #f3e9dc;
+  --ion-color-dark-rgb: 243, 233, 220;
+  --ion-color-dark-contrast: #1a120d;
+
+  --ion-background-color: #17100c;
+  --ion-background-color-rgb: 23, 16, 12;
+  --ion-text-color: #f3e9dc;
+  --ion-text-color-rgb: 243, 233, 220;
+  --ion-toolbar-background: #17100c;
+  --ion-toolbar-color: #f3e9dc;
+  --ion-card-background: #241913;
+  --ion-border-color: #3a2c22;
+  --ion-item-background: transparent;
+
+  --ion-background-color-step-50: #1f1611;
+  --ion-background-color-step-100: #271c16;
+  --ion-background-color-step-150: #2f231b;
+  --ion-background-color-step-200: #372a21;
+  --ion-text-color-step-400: #9c8c7f;
+  --ion-text-color-step-600: #6d5f55;
+
+  --cm-card: #241913;
+  --cm-crema-suave: #2e2119;
+  --cm-beige: #3d2d22;
+  --cm-borde: #3a2c22;
+  --cm-sombra: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --cm-sombra-fuerte: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --cm-menu-fondo: linear-gradient(180deg, #120c08 0%, #0d0805 100%);
+  --cm-hero: linear-gradient(135deg, #2b1a10 0%, #4b2e2b 60%, #a86f2e 140%);
+}

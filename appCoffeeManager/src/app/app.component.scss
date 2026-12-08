@@ -1,0 +1,49 @@
+ion-menu.menu-cafe {
+  --background: var(--cm-menu-fondo);
+  --width: 290px;
+  ion-content { --background: transparent; }
+}
+
+.menu-marca {
+  display: flex; align-items: center; gap: 12px; padding: 28px 20px 22px;
+  border-bottom: 1px solid rgba(245, 235, 221, 0.08);
+  img { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+  h1 { margin: 0; color: #f5ebdd; font-size: 1.3rem; font-weight: 800; }
+  span { color: #d4a24c; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+}
+
+.menu-lista { background: transparent; padding: 14px 12px; }
+
+ion-item.menu-item {
+  --background: transparent;
+  --background-hover: rgba(245, 235, 221, 0.06);
+  --color: #e8d5bb;
+  --border-radius: 12px;
+  --min-height: 56px;
+  margin-bottom: 4px; border-radius: 12px; font-weight: 600;
+  ion-icon { color: #c8873a; font-size: 1.3rem; margin-inline-end: 14px; }
+  ion-label p { color: rgba(232, 213, 187, .55) !important; font-size: .74rem; font-weight: 400; }
+  &.seleccionado {
+    --background: linear-gradient(90deg, rgba(200, 135, 58, .28), rgba(200, 135, 58, .08));
+    --color: #ffffff;
+    box-shadow: inset 3px 0 0 #d4a24c;
+    ion-icon { color: #d4a24c; }
+  }
+}
+
+.menu-pie {
+  background: rgba(0, 0, 0, .18); padding: 8px 12px 14px; box-shadow: none;
+  ion-toggle { --track-background-checked: #c8873a; color: #e8d5bb; font-weight: 600; }
+}
+
+.usuario {
+  display: flex; align-items: center; gap: 10px; padding: 10px 8px 0; border-top: 1px solid rgba(245, 235, 221, .08); margin-top: 6px;
+  .usuario-datos { flex: 1; min-width: 0; display: flex; flex-direction: column;
+    strong { color: #f5ebdd; font-size: .9rem; } span { color: rgba(232, 213, 187, .6); font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+  .salir { background: rgba(245, 235, 221, .08); color: #e8d5bb; border: 0; border-radius: 10px; width: 40px; height: 40px; display: grid; place-items: center; font-size: 1.2rem; cursor: pointer;
+    &:hover { background: rgba(178, 58, 51, .35); color: #fff; }
+  }
+}
+
+ion-split-pane { --side-max-width: 290px; --border: 0; }

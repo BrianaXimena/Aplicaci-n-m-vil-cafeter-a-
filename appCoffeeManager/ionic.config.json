@@ -1,0 +1,7 @@
+{
+  "name": "appCoffeeManager",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

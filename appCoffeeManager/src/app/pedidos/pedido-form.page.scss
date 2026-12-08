@@ -1,0 +1,54 @@
+.layout { display: grid; grid-template-columns: 1fr; gap: 0 18px; padding-bottom: 24px;
+  @media (min-width: 992px) { grid-template-columns: 1.6fr 1fr; align-items: start; }
+}
+.resumen { @media (min-width: 992px) { position: sticky; top: 8px; } }
+
+.cliente-elegido { display: flex; align-items: center; gap: 12px;
+  .datos { flex: 1; min-width: 0; display: flex; flex-direction: column; strong { font-size: .98rem; } span { font-size: .8rem; color: var(--ion-color-medium); } }
+}
+.selector-vacio {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; border-radius: 14px; cursor: pointer;
+  border: 2px dashed var(--cm-beige); background: var(--cm-crema-suave); color: var(--ion-color-secondary); font: inherit; font-weight: 600;
+  ion-icon { font-size: 1.4rem; }
+  &.invalido { border-color: var(--ion-color-danger); color: var(--ion-color-danger); }
+}
+.error { color: var(--ion-color-danger); font-size: .75rem; display: block; margin-top: 4px; }
+
+.linea {
+  display: grid; grid-template-columns: 48px 1fr; grid-template-areas: 'img datos' 'cant subtotal'; gap: 8px 12px; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--cm-borde);
+  &:last-of-type { border-bottom: 0; }
+  @media (min-width: 600px) { grid-template-columns: 48px 1fr auto auto; grid-template-areas: 'img datos cant subtotal'; }
+  &.no-disponible { opacity: .7; }
+}
+.linea-img { grid-area: img; width: 48px; height: 48px; border-radius: 12px; overflow: hidden; font-size: .9rem; }
+.linea-datos { grid-area: datos; min-width: 0; display: flex; flex-direction: column;
+  strong { font-size: .92rem; } span { font-size: .76rem; color: var(--ion-color-medium); }
+}
+.linea-cantidad { grid-area: cant; display: inline-flex; align-items: center; border: 1px solid var(--cm-borde); border-radius: 12px; overflow: hidden; justify-self: start;
+  button { width: 36px; height: 36px; border: 0; background: var(--cm-crema-suave); color: var(--ion-color-secondary); display: grid; place-items: center; cursor: pointer; font-size: 1rem;
+    &:disabled { opacity: .4; cursor: default; } }
+  input { width: 52px; height: 36px; border: 0; text-align: center; font: inherit; font-weight: 700; background: var(--cm-card); color: var(--ion-text-color); -moz-appearance: textfield;
+    &::-webkit-outer-spin-button, &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; } }
+}
+.linea-subtotal { grid-area: subtotal; display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 110px;
+  .quitar { border: 0; background: transparent; color: var(--ion-color-danger); font-size: 1.15rem; width: 34px; height: 34px; border-radius: 10px; cursor: pointer;
+    &:hover { background: rgba(var(--ion-color-danger-rgb), .1); } }
+}
+
+.resumen {
+  h3 { margin: 0 0 12px; font-size: 1.1rem; }
+  .resumen-fila { display: flex; justify-content: space-between; gap: 10px; font-size: .86rem; padding: 4px 0; color: var(--ion-color-medium);
+    span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+  .articulos { border-top: 1px dashed var(--cm-borde); margin-top: 6px; padding-top: 8px; }
+  .resumen-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px;
+    strong { font-family: var(--cm-fuente-titulos); font-size: 1.9rem; color: var(--ion-color-secondary); } }
+  .resumen-acciones { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; ion-button { margin: 0; } }
+  .nota { display: flex; gap: 6px; align-items: center; font-size: .76rem; color: var(--ion-color-medium); margin: 6px 0 0; }
+}
+
+.pie-movil { background: var(--cm-card); border-top: 1px solid var(--cm-borde); padding: 10px 14px calc(10px + var(--ion-safe-area-bottom, 0px));
+  .pie-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+    span { font-size: .82rem; color: var(--ion-color-medium); } strong { font-size: 1.4rem; font-family: var(--cm-fuente-titulos); } }
+  .pie-botones { display: flex; gap: 8px; ion-button { flex: 1; margin: 0; } ion-button[color='secondary'] { flex: 1.6; } }
+}

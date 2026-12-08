@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d3a33"/>
+      <stop offset="1" stop-color="#2b1a10"/>
+    </linearGradient>
+    <linearGradient id="taza" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5ebdd"/>
+      <stop offset="1" stop-color="#e8d5bb"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#fondo)"/>
+  <path d="M50 22c-6 7 6 11 0 19M64 18c-7 8 7 13 0 23M78 22c-6 7 6 11 0 19" fill="none" stroke="#d4a24c" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M30 50h62v20c0 18-14 32-31 32S30 88 30 70z" fill="url(#taza)"/>
+  <path d="M92 56h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#e8d5bb" stroke-width="7" stroke-linecap="round"/>
+  <path d="M36 50h50" stroke="#c8873a" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="61" cy="108" rx="38" ry="5" fill="#c8873a" opacity=".85"/>
+</svg>

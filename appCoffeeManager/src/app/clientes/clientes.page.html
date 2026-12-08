@@ -1,0 +1,78 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Clientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="lista.recargar($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="contenedor">
+    <ion-searchbar class="buscador" placeholder="Buscar por nombre, teléfono o correo" [debounce]="400"
+      (ionInput)="filtrar($any($event).detail.value)"></ion-searchbar>
+
+    <div class="chips-scroll">
+      <ion-chip [class.activo]="orden() === 'nombre'" (click)="ordenar('nombre')">Orden alfabético</ion-chip>
+      <ion-chip [class.activo]="orden() === 'recientes'" (click)="ordenar('recientes')">Registro más reciente</ion-chip>
+    </div>
+
+    @if (lista.cargando()) {
+      <app-lista-skeleton></app-lista-skeleton>
+    } @else if (lista.error()) {
+      <app-estado-vacio icono="alert-circle-outline" titulo="No se pudieron cargar los clientes" [mensaje]="lista.error()">
+        <ion-button fill="outline" (click)="lista.recargar()">Reintentar</ion-button>
+      </app-estado-vacio>
+    } @else {
+      <ion-list lines="none" class="lista-tarjetas">
+        @for (c of lista.items(); track c.id) {
+          <ion-item-sliding #sliding>
+            <ion-item class="item-tarjeta" button [detail]="false" [routerLink]="['/clientes', c.id]">
+              <div class="avatar-iniciales" slot="start">{{ iniciales(c.nombre) }}</div>
+              <ion-label>
+                <h2>{{ c.nombre }}</h2>
+                <div class="meta">
+                  <span><ion-icon name="call-outline"></ion-icon>{{ c.telefono }}</span>
+                  @if (c.email) { <span><ion-icon name="mail-outline"></ion-icon>{{ c.email }}</span> }
+                </div>
+                <div class="meta">
+                  <span><ion-icon name="calendar-outline"></ion-icon>Desde {{ c.fecha_registro | date: 'd MMM y' }}</span>
+                  <span><ion-icon name="receipt-outline"></ion-icon>{{ c.pedidos_count ?? 0 }} pedido(s)</span>
+                </div>
+              </ion-label>
+              <ion-buttons slot="end" class="ion-hide-sm-down">
+                <ion-button color="secondary" (click)="$event.stopPropagation(); editar(c)" title="Editar">
+                  <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                </ion-button>
+                <ion-button color="danger" (click)="$event.stopPropagation(); eliminar(c)" title="Eliminar">
+                  <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="secondary" (click)="editar(c, sliding)"><ion-icon slot="top" name="create-outline"></ion-icon>Editar</ion-item-option>
+              <ion-item-option color="danger" (click)="eliminar(c, sliding)"><ion-icon slot="top" name="trash-outline"></ion-icon>Eliminar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        } @empty {
+          <app-estado-vacio icono="people-outline" titulo="No se encontraron clientes" mensaje="Registra a tus clientes frecuentes para agilizar sus pedidos.">
+            <ion-button routerLink="/clientes/nuevo" color="secondary">Registrar cliente</ion-button>
+          </app-estado-vacio>
+        }
+      </ion-list>
+      @if (lista.total()) {
+        <div class="resumen-paginacion">Mostrando {{ lista.items().length }} de {{ lista.total() }} clientes · desliza un cliente para ver opciones</div>
+      }
+    }
+
+    <ion-infinite-scroll [disabled]="!lista.hayMas()" (ionInfinite)="lista.siguiente($any($event))">
+      <ion-infinite-scroll-content loadingText="Cargando más clientes..."></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/clientes/nuevo" aria-label="Nuevo cliente"><ion-icon name="person-add-outline"></ion-icon></ion-fab-button>
+  </ion-fab>
+</ion-content>

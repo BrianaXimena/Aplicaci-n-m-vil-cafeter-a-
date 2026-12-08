@@ -1,0 +1,82 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Avisos y promociones</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="alternarOrden()" [title]="orden() === 'desc' ? 'Más recientes primero' : 'Más antiguos primero'">
+        <ion-icon slot="start" name="swap-vertical-outline"></ion-icon>
+        {{ orden() === 'desc' ? 'Recientes' : 'Antiguos' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="lista.recargar($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="contenedor">
+    <ion-searchbar class="buscador" placeholder="Buscar por título o descripción" [debounce]="400"
+      (ionInput)="filtrar($any($event).detail.value)"></ion-searchbar>
+
+    <ion-segment class="segmento" [value]="tipo()" (ionChange)="cambiarTipo($event.detail.value)">
+      <ion-segment-button value=""><ion-label>Todos</ion-label></ion-segment-button>
+      <ion-segment-button value="aviso"><ion-label>Avisos</ion-label></ion-segment-button>
+      <ion-segment-button value="promocion"><ion-label>Promociones</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @if (lista.cargando()) {
+      <app-lista-skeleton [cantidad]="4"></app-lista-skeleton>
+    } @else if (lista.error()) {
+      <app-estado-vacio icono="alert-circle-outline" titulo="No se pudieron cargar los avisos" [mensaje]="lista.error()">
+        <ion-button fill="outline" (click)="lista.recargar()">Reintentar</ion-button>
+      </app-estado-vacio>
+    } @else {
+      <div class="grid-avisos">
+        @for (a of lista.items(); track a.id) {
+          <article class="aviso" [class.promo]="a.tipo === 'promocion'" [class.inactivo]="!a.activo">
+            <header>
+              <span class="tipo">
+                <ion-icon [name]="a.tipo === 'promocion' ? 'gift-outline' : 'megaphone-outline'"></ion-icon>
+                {{ a.tipo === 'promocion' ? 'Promoción' : 'Aviso' }}
+              </span>
+              @if (!a.activo) { <span class="estado off">Inactivo</span> }
+              @else if (!a.vigente) { <span class="estado off">Vencido</span> }
+              @else { <span class="estado on">Vigente</span> }
+            </header>
+            <h3>{{ a.titulo }}</h3>
+            <p>{{ a.descripcion }}</p>
+            <div class="meta">
+              <span><ion-icon name="calendar-outline"></ion-icon>{{ a.fecha | date: "d 'de' MMMM, y" }}</span>
+              @if (a.vigente_hasta) { <span><ion-icon name="time-outline"></ion-icon>Hasta {{ a.vigente_hasta | date: 'd MMM y' }}</span> }
+            </div>
+            <footer>
+              <ion-button fill="clear" size="small" color="secondary" [routerLink]="['/avisos', a.id, 'editar']">
+                <ion-icon slot="start" name="create-outline"></ion-icon>Editar
+              </ion-button>
+              <ion-button fill="clear" size="small" color="danger" (click)="eliminar(a)">
+                <ion-icon slot="start" name="trash-outline"></ion-icon>Eliminar
+              </ion-button>
+            </footer>
+          </article>
+        } @empty {
+          <app-estado-vacio icono="megaphone-outline" titulo="No hay avisos" mensaje="Publica avisos o promociones para tu equipo y clientes.">
+            <ion-button routerLink="/avisos/nuevo" color="secondary">Registrar aviso</ion-button>
+          </app-estado-vacio>
+        }
+      </div>
+      @if (lista.total()) {
+        <div class="resumen-paginacion">Mostrando {{ lista.items().length }} de {{ lista.total() }} avisos</div>
+      }
+    }
+
+    <ion-infinite-scroll [disabled]="!lista.hayMas()" (ionInfinite)="lista.siguiente($any($event))">
+      <ion-infinite-scroll-content loadingText="Cargando más avisos..."></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/avisos/nuevo" aria-label="Nuevo aviso"><ion-icon name="add"></ion-icon></ion-fab-button>
+  </ion-fab>
+</ion-content>

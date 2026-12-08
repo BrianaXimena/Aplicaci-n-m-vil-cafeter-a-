@@ -1,0 +1,86 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Productos e inventario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="lista.recargar($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="contenedor">
+    <ion-searchbar class="buscador" placeholder="Buscar por nombre o categoría" [debounce]="400"
+      (ionInput)="filtrar($any($event).detail.value)"></ion-searchbar>
+
+    <div class="chips-scroll">
+      <ion-chip [class.activo]="categoriaId() === null" (click)="elegirCategoria(null)">
+        <ion-icon name="list-outline"></ion-icon><ion-label>Todas</ion-label>
+      </ion-chip>
+      @for (c of categorias(); track c.id) {
+        <ion-chip [class.activo]="categoriaId() === c.id" (click)="elegirCategoria(c.id)">
+          <ion-icon [name]="c.icono"></ion-icon><ion-label>{{ c.nombre }}</ion-label>
+        </ion-chip>
+      }
+    </div>
+
+    <ion-segment class="segmento" [scrollable]="true" [value]="nivel()" (ionChange)="cambiarNivel($event.detail.value)">
+      <ion-segment-button value=""><ion-label>Todos</ion-label></ion-segment-button>
+      <ion-segment-button value="disponible"><ion-label>Disponibles</ion-label></ion-segment-button>
+      <ion-segment-button value="bajo"><ion-label>Inventario bajo</ion-label></ion-segment-button>
+      <ion-segment-button value="agotado"><ion-label>Agotados</ion-label></ion-segment-button>
+      <ion-segment-button value="inactivo"><ion-label>Inactivos</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @if (lista.cargando()) {
+      <app-lista-skeleton></app-lista-skeleton>
+    } @else if (lista.error()) {
+      <app-estado-vacio icono="alert-circle-outline" titulo="No se pudieron cargar los productos" [mensaje]="lista.error()">
+        <ion-button fill="outline" (click)="lista.recargar()">Reintentar</ion-button>
+      </app-estado-vacio>
+    } @else {
+      <div class="grid-productos">
+        @for (p of lista.items(); track p.id) {
+          <a class="producto" [routerLink]="['/productos', p.id]" [class.inactivo]="p.estado === 'inactivo'">
+            <div class="imagen">
+              <app-producto-imagen [src]="p.imagen" [icono]="p.categoria?.icono" [alt]="p.nombre"></app-producto-imagen>
+              @if (p.estado === 'inactivo') { <span class="etiqueta-inactivo">Inactivo</span> }
+            </div>
+            <div class="cuerpo">
+              <span class="categoria">{{ p.categoria?.nombre }}</span>
+              <h3>{{ p.nombre }}</h3>
+              <div class="fila-precio">
+                <span class="precio">{{ p.precio | moneda }}</span>
+                <app-nivel-badge [nivel]="p.nivel_inventario" [texto]="p.existencias + ' pzas'"></app-nivel-badge>
+              </div>
+            </div>
+            <div class="acciones">
+              <ion-button fill="clear" size="small" color="secondary" [routerLink]="['/productos', p.id, 'editar']" (click)="$event.stopPropagation()" title="Editar">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" color="danger" (click)="eliminar(p, $event)" title="Eliminar">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+            </div>
+          </a>
+        } @empty {
+          <app-estado-vacio icono="cube-outline" titulo="No hay productos" mensaje="No se encontraron productos con los filtros seleccionados.">
+            <ion-button routerLink="/productos/nuevo" color="secondary">Registrar producto</ion-button>
+          </app-estado-vacio>
+        }
+      </div>
+      @if (lista.total()) {
+        <div class="resumen-paginacion">Mostrando {{ lista.items().length }} de {{ lista.total() }} productos</div>
+      }
+    }
+
+    <ion-infinite-scroll [disabled]="!lista.hayMas()" (ionInfinite)="lista.siguiente($any($event))">
+      <ion-infinite-scroll-content loadingText="Cargando más productos..."></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/productos/nuevo" aria-label="Nuevo producto"><ion-icon name="add"></ion-icon></ion-fab-button>
+  </ion-fab>
+</ion-content>

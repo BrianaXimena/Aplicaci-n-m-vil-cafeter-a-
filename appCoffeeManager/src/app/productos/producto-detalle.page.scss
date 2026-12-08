@@ -1,0 +1,30 @@
+.detalle { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 6px;
+  @media (min-width: 860px) { grid-template-columns: 1fr 1.2fr; align-items: start; }
+}
+.imagen-grande { aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; box-shadow: var(--cm-sombra-fuerte); font-size: 3.5rem; }
+.categoria { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--ion-color-secondary); }
+h1 { margin: 6px 0; font-size: 1.7rem; }
+.descripcion { color: var(--ion-color-medium); margin: 0 0 12px; line-height: 1.5; }
+.precio-grande { font-family: var(--cm-fuente-titulos); font-size: 2rem; font-weight: 800; color: var(--ion-color-secondary); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+  background: rgba(var(--ion-color-primary-rgb), .1); color: var(--ion-color-primary);
+  &.off { background: rgba(var(--ion-color-medium-rgb), .15); color: var(--ion-color-medium); }
+}
+.stock { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  div { background: var(--cm-crema-suave); border-radius: 14px; padding: 12px; text-align: center; }
+  strong { display: block; font-size: 1.8rem; font-family: var(--cm-fuente-titulos); }
+  span { font-size: .78rem; color: var(--ion-color-medium); }
+}
+.barra { height: 10px; border-radius: 999px; background: var(--cm-crema-suave); margin: 14px 0 8px; overflow: hidden;
+  span { display: block; height: 100%; border-radius: inherit; transition: width .3s ease; }
+  &.nivel-disponible span { background: var(--ion-color-success); }
+  &.nivel-bajo span { background: var(--ion-color-warning); }
+  &.nivel-agotado span { background: var(--ion-color-danger); }
+}
+.aviso-stock { display: flex; align-items: center; gap: 6px; font-size: .85rem; margin: 6px 0;
+  &.danger { color: var(--ion-color-danger); }
+  &.warning { color: var(--ion-color-warning-shade); }
+}
+.botones-stock { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; ion-button { flex: 1 1 110px; margin: 0; } }
+.fechas { font-size: .78rem; color: var(--ion-color-medium); text-align: center; }

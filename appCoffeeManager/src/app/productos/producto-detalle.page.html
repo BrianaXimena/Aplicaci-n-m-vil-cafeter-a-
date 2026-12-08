@@ -1,0 +1,61 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/productos"></ion-back-button></ion-buttons>
+    <ion-title>Detalle del producto</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="secondary" [routerLink]="['/productos', id(), 'editar']" title="Editar"><ion-icon slot="icon-only" name="create-outline"></ion-icon></ion-button>
+      <ion-button color="danger" (click)="eliminar()" title="Eliminar"><ion-icon slot="icon-only" name="trash-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="contenedor">
+    @if (producto(); as p) {
+      <div class="detalle">
+        <div class="imagen-grande">
+          <app-producto-imagen [src]="p.imagen" [icono]="p.categoria?.icono" [alt]="p.nombre"></app-producto-imagen>
+        </div>
+
+        <div>
+          <section class="tarjeta">
+            <span class="categoria"><ion-icon [name]="p.categoria?.icono ?? 'cafe-outline'"></ion-icon>{{ p.categoria?.nombre }}</span>
+            <h1>{{ p.nombre }}</h1>
+            <p class="descripcion">{{ p.descripcion || 'Sin descripción.' }}</p>
+            <div class="precio-grande">{{ p.precio | moneda }}</div>
+            <div class="chips">
+              <span class="chip" [class.off]="p.estado === 'inactivo'">
+                <ion-icon [name]="p.estado === 'activo' ? 'checkmark-circle-outline' : 'ban-outline'"></ion-icon>
+                {{ p.estado === 'activo' ? 'Activo (a la venta)' : 'Inactivo' }}
+              </span>
+              <app-nivel-badge [nivel]="p.nivel_inventario"></app-nivel-badge>
+            </div>
+          </section>
+
+          <section class="tarjeta">
+            <div class="tarjeta-titulo"><h3>Inventario</h3><ion-icon name="layers-outline"></ion-icon></div>
+            <div class="stock">
+              <div><strong>{{ p.existencias }}</strong><span>en existencia</span></div>
+              <div><strong>{{ p.stock_minimo }}</strong><span>stock mínimo</span></div>
+            </div>
+            <div class="barra" [class]="'barra nivel-' + p.nivel_inventario"><span [style.width.%]="porcentaje(p)"></span></div>
+            @if (p.nivel_inventario === 'agotado') {
+              <p class="aviso-stock danger"><ion-icon name="ban-outline"></ion-icon>Producto agotado: no se puede agregar a nuevos pedidos.</p>
+            } @else if (p.nivel_inventario === 'bajo') {
+              <p class="aviso-stock warning"><ion-icon name="warning-outline"></ion-icon>Existencias bajas: considera reabastecer.</p>
+            }
+            <div class="botones-stock">
+              <ion-button color="success" (click)="moverInventario('entrada')"><ion-icon slot="start" name="add"></ion-icon>Entrada</ion-button>
+              <ion-button color="warning" (click)="moverInventario('salida')"><ion-icon slot="start" name="remove"></ion-icon>Salida</ion-button>
+              <ion-button fill="outline" color="secondary" (click)="moverInventario('ajuste')"><ion-icon slot="start" name="swap-vertical-outline"></ion-icon>Ajuste</ion-button>
+            </div>
+          </section>
+
+          <p class="fechas">Registrado el {{ p.created_at | date: "d 'de' MMMM 'de' y" }} · Última actualización {{ p.updated_at | date: 'd MMM y, HH:mm' }}</p>
+        </div>
+      </div>
+    } @else {
+      <div class="ion-text-center ion-padding"><ion-spinner name="crescent" color="secondary"></ion-spinner></div>
+    }
+  </div>
+</ion-content>

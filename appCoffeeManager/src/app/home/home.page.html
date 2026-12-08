@@ -1,0 +1,163 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Inicio</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="tema.alternar()" aria-label="Cambiar tema">
+        <ion-icon slot="icon-only" [name]="tema.oscuro() ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="cargar($any($event))">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="contenedor">
+    <!-- Bienvenida -->
+    <section class="hero">
+      <div class="hero-texto">
+        <div class="hero-marca">
+          <img src="assets/logo.svg" alt="Logotipo" />
+          <span>{{ nombreCafeteria }}</span>
+        </div>
+        <h1>{{ saludo() }}, {{ auth.usuario()?.nombre ?? 'Encargado' }}</h1>
+        <p>{{ hoy | date: "EEEE d 'de' MMMM, y" }} · Este es el resumen de tu cafetería.</p>
+      </div>
+      <div class="hero-venta">
+        <span>Ventas entregadas hoy</span>
+        @if (datos(); as d) {
+          <strong>{{ d.indicadores.ventas_hoy | moneda }}</strong>
+        } @else {
+          <ion-skeleton-text [animated]="true" style="width: 120px; height: 30px"></ion-skeleton-text>
+        }
+      </div>
+    </section>
+
+    @if (error()) {
+      <div class="tarjeta error-tarjeta">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <div>
+          <strong>No fue posible cargar el resumen</strong>
+          <p>{{ error() }}</p>
+        </div>
+        <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+      </div>
+    }
+
+    <!-- Indicadores -->
+    <section class="indicadores">
+      @if (cargando()) {
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+          <div class="indicador"><ion-skeleton-text [animated]="true" style="height: 64px; border-radius: 12px"></ion-skeleton-text></div>
+        }
+      } @else {
+        @for (ind of indicadores(); track ind.titulo) {
+          <a class="indicador" [routerLink]="ind.enlace" [queryParams]="ind.query" [class]="'indicador color-' + ind.color">
+            <div class="ind-icono"><ion-icon [name]="ind.icono"></ion-icon></div>
+            <div class="ind-valor">{{ ind.valor }}</div>
+            <div class="ind-titulo">{{ ind.titulo }}</div>
+          </a>
+        }
+      }
+    </section>
+
+    <!-- Accesos directos -->
+    <div class="seccion-titulo"><h2>Accesos directos</h2></div>
+    <section class="accesos">
+      @for (a of accesos; track a.enlace) {
+        <a class="acceso" [class.destacado]="a.destacado" [routerLink]="a.enlace">
+          <ion-icon [name]="a.icono"></ion-icon>
+          <span>{{ a.titulo }}</span>
+        </a>
+      }
+    </section>
+
+    @if (datos(); as d) {
+      <div class="columnas">
+        <div>
+          <!-- Pedidos recientes -->
+          <div class="seccion-titulo">
+            <h2>Pedidos recientes</h2>
+            <ion-button fill="clear" size="small" color="secondary" routerLink="/pedidos">Ver todos</ion-button>
+          </div>
+          <div class="tarjeta lista-simple">
+            @for (p of d.pedidos_recientes; track p.id) {
+              <a class="fila" [routerLink]="['/pedidos', p.id]">
+                <div class="fila-icono"><ion-icon name="receipt-outline"></ion-icon></div>
+                <div class="fila-texto">
+                  <strong>{{ p.folio }} · {{ p.cliente?.nombre }}</strong>
+                  <span>{{ p.fecha | date: 'd MMM, HH:mm' }} · {{ p.productos_count }} producto(s)</span>
+                </div>
+                <div class="fila-fin">
+                  <span class="precio">{{ p.total | moneda }}</span>
+                  <app-estado-badge [estado]="p.estado"></app-estado-badge>
+                </div>
+              </a>
+            } @empty {
+              <p class="vacio-texto">Aún no hay pedidos registrados.</p>
+            }
+          </div>
+
+          <!-- Existencias bajas -->
+          <div class="seccion-titulo">
+            <h2>Productos con existencias bajas</h2>
+            <ion-button fill="clear" size="small" color="secondary" routerLink="/productos" [queryParams]="{ nivel: 'bajo' }">Ver inventario</ion-button>
+          </div>
+          <div class="tarjeta lista-simple">
+            @for (pr of d.productos_bajo_inventario; track pr.id) {
+              <a class="fila" [routerLink]="['/productos', pr.id]">
+                <div class="fila-img"><app-producto-imagen [src]="pr.imagen" [icono]="pr.categoria?.icono"></app-producto-imagen></div>
+                <div class="fila-texto">
+                  <strong>{{ pr.nombre }}</strong>
+                  <span>{{ pr.categoria?.nombre }} · mínimo {{ pr.stock_minimo }}</span>
+                </div>
+                <div class="fila-fin">
+                  <app-nivel-badge [nivel]="pr.nivel_inventario" [texto]="pr.existencias + ' en stock'"></app-nivel-badge>
+                </div>
+              </a>
+            } @empty {
+              <p class="vacio-texto">Todo el inventario está en niveles adecuados. ✨</p>
+            }
+          </div>
+        </div>
+
+        <div>
+          <!-- Actividad reciente -->
+          <div class="seccion-titulo"><h2>Actividad reciente</h2></div>
+          <div class="tarjeta">
+            <ul class="linea-tiempo">
+              @for (a of d.actividades; track a.id) {
+                <li>
+                  <span class="punto"><ion-icon [name]="a.icono"></ion-icon></span>
+                  <div>
+                    <p>{{ a.descripcion }}</p>
+                    <small>{{ a.fecha | tiempoRelativo }}</small>
+                  </div>
+                </li>
+              } @empty {
+                <p class="vacio-texto">Sin actividad registrada.</p>
+              }
+            </ul>
+          </div>
+
+          <!-- Avisos -->
+          <div class="seccion-titulo">
+            <h2>Avisos y promociones</h2>
+            <ion-button fill="clear" size="small" color="secondary" routerLink="/avisos">Ver todos</ion-button>
+          </div>
+          @for (av of d.avisos_recientes; track av.id) {
+            <div class="tarjeta aviso" [class.promo]="av.tipo === 'promocion'">
+              <span class="aviso-tipo"><ion-icon [name]="av.tipo === 'promocion' ? 'gift-outline' : 'megaphone-outline'"></ion-icon>{{ av.tipo === 'promocion' ? 'Promoción' : 'Aviso' }}</span>
+              <h3>{{ av.titulo }}</h3>
+              <p>{{ av.descripcion }}</p>
+              <small>{{ av.fecha | date: 'd MMM y' }}</small>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,55 @@
+<ion-app>
+  <ion-split-pane contentId="contenido-principal" when="lg" [disabled]="!auth.autenticado()">
+    <ion-menu contentId="contenido-principal" type="overlay" class="menu-cafe" [disabled]="!auth.autenticado()">
+      <ion-content>
+        <div class="menu-marca">
+          <img src="assets/logo.svg" alt="Logotipo" />
+          <div>
+            <h1>{{ nombreCafeteria }}</h1>
+            <span>Panel del encargado</span>
+          </div>
+        </div>
+
+        <ion-list lines="none" class="menu-lista">
+          @for (op of opciones; track op.url) {
+            <ion-menu-toggle [autoHide]="false">
+              <ion-item
+                [routerLink]="op.url"
+                routerDirection="root"
+                routerLinkActive="seleccionado"
+                [detail]="false"
+                button
+                class="menu-item"
+              >
+                <ion-icon slot="start" [name]="op.icono"></ion-icon>
+                <ion-label>
+                  {{ op.titulo }}
+                  <p>{{ op.descripcion }}</p>
+                </ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+        </ion-list>
+      </ion-content>
+
+      <ion-footer class="menu-pie">
+        <ion-item lines="none" class="menu-item">
+          <ion-icon slot="start" [name]="tema.oscuro() ? 'moon-outline' : 'sunny-outline'"></ion-icon>
+          <ion-toggle [checked]="tema.oscuro()" (ionChange)="tema.alternar()" justify="space-between">Modo oscuro</ion-toggle>
+        </ion-item>
+        <div class="usuario">
+          <div class="avatar-iniciales">{{ iniciales() }}</div>
+          <div class="usuario-datos">
+            <strong>{{ auth.usuario()?.nombre ?? 'Encargado' }}</strong>
+            <span>{{ auth.usuario()?.email }}</span>
+          </div>
+          <button class="salir" (click)="cerrarSesion()" aria-label="Cerrar sesión" title="Cerrar sesión">
+            <ion-icon name="log-out-outline"></ion-icon>
+          </button>
+        </div>
+      </ion-footer>
+    </ion-menu>
+
+    <ion-router-outlet id="contenido-principal"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>
